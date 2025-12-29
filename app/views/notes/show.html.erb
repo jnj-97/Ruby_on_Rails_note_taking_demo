@@ -1,7 +1,69 @@
-<h2>Note</h2>
-<p><%=@note.title%></p>
-<p><%=@note.content%></p>
-<div>
-<%=button_to "Delete Note", note_path(@note), method: :delete%>
-<%=link_to "Back to Notes",notes_path%>
+<h2 style="
+  text-align:center;
+  margin-bottom:1.5rem;
+  font-size:2rem;
+  font-weight:800;
+  background:linear-gradient(135deg, #f472b6, #ec4899);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+">
+  Note
+</h2>
+
+<div style="
+  max-width:720px;
+  margin:0 auto;
+  padding:1.6rem 1.8rem;
+  background:linear-gradient(135deg, #fff1f2, #fdf2f8);
+  border-radius:26px;
+  border:1px solid #f9a8d4;
+  box-shadow:0 14px 32px rgba(236,72,153,0.35);
+">
+  <p style="
+    margin:0 0 0.75rem;
+    font-size:1.25rem;
+    font-weight:800;
+    color:#be185d;
+  ">
+    <%= @note.title %>
+  </p>
+
+  <div style="
+    margin-bottom:1.5rem;
+    color:#831843;
+    line-height:1.6;
+    font-size:1rem;
+  ">
+    <%= @note.content %>
+  </div>
+
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    flex-wrap:wrap;
+  ">
+    <%= button_to "Delete Note", note_path(@note), method: :delete, style: "
+      background:linear-gradient(135deg, #fb7185, #f43f5e);
+      border:1px solid #f43f5e;
+      color:white;
+      padding:0.5rem 1.3rem;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(244,63,94,0.45);
+    " %>
+
+    <%= link_to "Back to Notes", notes_path, style: "
+      color:#be185d;
+      font-weight:700;
+      text-decoration:none;
+      padding:0.45rem 1.2rem;
+      border-radius:999px;
+      border:1px solid #f9a8d4;
+      background:#fff;
+      box-shadow:0 6px 14px rgba(236,72,153,0.2);
+    " %>
+  </div>
 </div>

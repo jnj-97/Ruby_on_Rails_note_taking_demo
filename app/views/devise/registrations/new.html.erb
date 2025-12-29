@@ -1,29 +1,105 @@
-<h2>Sign up</h2>
+<h2 style="
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:1.5rem;
+  color:#ec4899;
+  text-shadow:0 2px 6px rgba(236,72,153,0.4);
+">
+  🍭 Sign up
+</h2>
 
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+  <div style="
+    margin-bottom:1.25rem;
+    background:#fff0f6;
+    border-radius:16px;
+    padding:1rem;
+    box-shadow:0 8px 20px rgba(236,72,153,0.25);
+  ">
+    <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
+    <div style="margin-bottom:1rem;">
+      <%= f.label :email, style: "
+        display:block;
+        margin-bottom:0.4rem;
+        font-weight:600;
+        color:#be185d;
+      " %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", style: "
+        width:100%;
+        padding:0.6rem 0.75rem;
+        border-radius:12px;
+        border:2px solid #f9a8d4;
+        outline:none;
+        font-size:1rem;
+      " %>
+    </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+    <div style="margin-bottom:1rem;">
+      <%= f.label :password, style: "
+        display:block;
+        margin-bottom:0.4rem;
+        font-weight:600;
+        color:#be185d;
+      " %>
+      <% if @minimum_password_length %>
+        <em style="
+          display:block;
+          margin-bottom:0.4rem;
+          font-size:0.85rem;
+          color:#9d174d;
+        ">
+          (<%= @minimum_password_length %> characters minimum)
+        </em>
+      <% end %>
+      <%= f.password_field :password, autocomplete: "new-password", style: "
+        width:100%;
+        padding:0.6rem 0.75rem;
+        border-radius:12px;
+        border:2px solid #f9a8d4;
+        outline:none;
+        font-size:1rem;
+      " %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
+    <div style="margin-bottom:1.5rem;">
+      <%= f.label :password_confirmation, style: "
+        display:block;
+        margin-bottom:0.4rem;
+        font-weight:600;
+        color:#be185d;
+      " %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", style: "
+        width:100%;
+        padding:0.6rem 0.75rem;
+        border-radius:12px;
+        border:2px solid #f9a8d4;
+        outline:none;
+        font-size:1rem;
+      " %>
+    </div>
+
+    <div style="text-align:center;">
+      <%= f.submit "Sign up", style: "
+        background:linear-gradient(135deg, #f472b6, #ec4899);
+        color:white;
+        border:none;
+        padding:0.7rem 1.6rem;
+        border-radius:999px;
+        font-size:1rem;
+        font-weight:700;
+        cursor:pointer;
+        box-shadow:0 10px 25px rgba(236,72,153,0.45);
+      " %>
+    </div>
   </div>
 <% end %>
 
-<%= render "devise/shared/links" %>
+<div style="
+  text-align:center;
+  margin-top:1rem;
+  color:#9d174d;
+">
+  <%= render "devise/shared/links" %>
+</div>

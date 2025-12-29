@@ -1,6 +1,54 @@
-<h2>Notes</h2>
-<%@notes.each do |note|%>
-<p><%=link_to note.title,note_path(note)%></p>
-<p><%=note.content%></p>
-<%end%>
-<%=link_to "Make a note", new_note_path%>
+<h2 style="
+  margin-bottom:1.5rem;
+  font-size:1.9rem;
+  font-weight:800;
+  text-align:center;
+  background:linear-gradient(135deg, #f472b6, #ec4899);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+">
+  Notes
+</h2>
+
+<% @notes.each do |note| %>
+  <div style="
+    margin-bottom:1.5rem;
+    padding:1.25rem 1.4rem;
+    background:linear-gradient(135deg, #fff1f2, #fdf2f8);
+    border-radius:22px;
+    border:1px solid #f9a8d4;
+    box-shadow:0 10px 24px rgba(236,72,153,0.25);
+  ">
+    <p style="margin:0 0 0.35rem;">
+      <%= link_to note.title, note_path(note), style: "
+        font-size:1.1rem;
+        font-weight:700;
+        color:#be185d;
+        text-decoration:none;
+      " %>
+    </p>
+
+    <p style="
+      margin:0;
+      color:#831843;
+      opacity:0.95;
+    ">
+      <%= note.content %>
+    </p>
+    
+  </div>
+<% end %>
+
+<div style="text-align:center; margin-top:2rem;">
+  <%= link_to "Make a note", new_note_path, style: "
+    display:inline-block;
+    padding:0.65rem 1.4rem;
+    border-radius:999px;
+    border:1px solid #ec4899;
+    background:linear-gradient(135deg, #f472b6, #ec4899);
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 10px 22px rgba(236,72,153,0.45);
+  " %>
+</div>

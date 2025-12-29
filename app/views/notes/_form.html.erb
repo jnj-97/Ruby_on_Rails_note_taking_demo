@@ -1,15 +1,55 @@
-<%=form_with(model: note) do |form|%>
-<div>
-<%=form.label :title%>
-<%=form.text_field :title%>
-</div>
+<%= form_with(model: note) do |form| %>
+  <div style="margin-bottom:1.2rem;">
+    <%= form.label :title, style: "
+      display:block;
+      margin-bottom:0.4rem;
+      font-weight:600;
+      color:#f472b6;
+    " %>
+    <%= form.text_field :title, style: "
+      width:100%;
+      padding:0.6rem 0.75rem;
+      border-radius:12px;
+      border:1px solid #f9a8d4;
+      background:#fff1f2;
+      color:#831843;
+      box-shadow:0 4px 12px rgba(244,114,182,0.25);
+    " %>
+  </div>
 
-<div>
-<%=form.label :Content%>
-<%=form.rich_text_area :content%>
-</div>
+  <div style="margin-bottom:1.4rem;">
+    <%= form.label :Content, style: "
+      display:block;
+      margin-bottom:0.4rem;
+      font-weight:600;
+      color:#f472b6;
+    " %>
+    <%= form.rich_text_area :content, style: "
+      width:100%;
+      border-radius:14px;
+      border:1px solid #f9a8d4;
+      background:#fff1f2;
+      color:#831843;
+      box-shadow:0 6px 16px rgba(244,114,182,0.25);
+    " %>
+  </div>
+  <div style="margin-bottom:1.4rem;">
+  
+    <%= form.hidden_field, :user_id ,value: current_user.id  %>
+  </div>
 
-<div>
-<%=form.submit%>
-</div>
-<%end%>
+  <div>
+    <%= form.submit "Save Note", style: "
+      width:100%;
+      padding:0.65rem 1rem;
+      border-radius:999px;
+      border:1px solid #ec4899;
+      background:linear-gradient(135deg, #f472b6, #ec4899);
+      color:white;
+      font-weight:700;
+      letter-spacing:0.03em;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(236,72,153,0.45);
+    " %>
+  </div>
+<% end %>

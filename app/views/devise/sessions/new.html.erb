@@ -1,26 +1,96 @@
-<h2>Log in</h2>
+<h2 style="
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:1.5rem;
+  color:#ec4899;
+  text-shadow:0 2px 6px rgba(236,72,153,0.4);
+">
+  🍬 Log in
+</h2>
 
 <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
 
-  <div class="field">
-    <%= f.label :password %><br />
-    <%= f.password_field :password, autocomplete: "current-password" %>
-  </div>
+  <div style="
+    margin-bottom:1.25rem;
+    background:#fff0f6;
+    border-radius:16px;
+    padding:1rem;
+    box-shadow:0 8px 20px rgba(236,72,153,0.25);
+  ">
 
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <%= f.check_box :remember_me %>
-      <%= f.label :remember_me %>
+    <div style="margin-bottom:1rem;">
+      <%= f.label :email, style: "
+        display:block;
+        margin-bottom:0.4rem;
+        font-weight:600;
+        color:#be185d;
+      " %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", style: "
+        width:100%;
+        padding:0.6rem 0.75rem;
+        border-radius:12px;
+        border:2px solid #f9a8d4;
+        outline:none;
+        font-size:1rem;
+      " %>
     </div>
-  <% end %>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
+    <div style="margin-bottom:1rem;">
+      <%= f.label :password, style: "
+        display:block;
+        margin-bottom:0.4rem;
+        font-weight:600;
+        color:#be185d;
+      " %>
+      <%= f.password_field :password, autocomplete: "current-password", style: "
+        width:100%;
+        padding:0.6rem 0.75rem;
+        border-radius:12px;
+        border:2px solid #f9a8d4;
+        outline:none;
+        font-size:1rem;
+      " %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div style="
+        display:flex;
+        align-items:center;
+        gap:0.5rem;
+        margin-bottom:1.25rem;
+        color:#9d174d;
+      ">
+        <%= f.check_box :remember_me, style: "
+          accent-color:#ec4899;
+          transform:scale(1.1);
+        " %>
+        <%= f.label :remember_me, style: "
+          font-weight:500;
+        " %>
+      </div>
+    <% end %>
+
+    <div style="text-align:center;">
+      <%= f.submit "Log in", style: "
+        background:linear-gradient(135deg, #f472b6, #ec4899);
+        color:white;
+        border:none;
+        padding:0.7rem 1.6rem;
+        border-radius:999px;
+        font-size:1rem;
+        font-weight:700;
+        cursor:pointer;
+        box-shadow:0 10px 25px rgba(236,72,153,0.45);
+      " %>
+    </div>
+
   </div>
 <% end %>
 
-<%= render "devise/shared/links" %>
+<div style="
+  text-align:center;
+  margin-top:1rem;
+  color:#9d174d;
+">
+  <%= render "devise/shared/links" %>
+</div>

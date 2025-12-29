@@ -23,9 +23,103 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-  <p class="notice"><%= notice %></p>
-       <p class="alert"><%= alert %></p>
-    <%= yield %>
+  <body style="
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ff69b4; /* Hot pink fallback for a strong pink base */
+    background-image: url('https://images.vexels.com/media/users/3/150526/raw/790d76e76ac698de1d407522f8ef6101-lollipop-sweet-seamless-pattern.jpg');
+    background-repeat: repeat;
+    background-size: auto;
+    background-attachment: fixed;
+    position: relative;
+  ">
+    <!-- Subtle overlay for text readability while keeping the candy vibrant -->
+    <div style="
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      z-index: 1;
+    "></div>
+
+    <div style="position: relative; z-index: 2;">
+      <p class="notice"><%= notice %></p>
+      <p class="alert"><%= alert %></p>
+      <div style="
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:linear-gradient(135deg, #fbcfe8, #f9a8d4);
+  border-bottom:4px solid #ec4899;
+  padding:0.9rem 1.25rem;
+  box-shadow:0 8px 25px rgba(236,72,153,0.35);
+">
+
+  <div style="
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:0.75rem;
+  ">
+
+    <h1 style="
+      margin:0;
+      font-size:1.6rem;
+      font-weight:800;
+      color:#9d174d;
+      text-shadow:0 2px 6px rgba(255,255,255,0.8);
+      letter-spacing:0.03em;
+    ">
+      🍓 Note Taking App
+    </h1>
+
+    <div style="
+      display:flex;
+      gap:0.6rem;
+      align-items:center;
+    ">
+      <% if user_signed_in? %>
+        <%= button_to "Sign Out", destroy_user_session_path, method: :delete, style: "
+          background:rgba(255,255,255,0.7);
+          border:2px solid #ec4899;
+          color:#9d174d;
+          padding:0.45rem 0.9rem;
+          border-radius:999px;
+          font-weight:700;
+          text-decoration:none;
+          box-shadow:0 4px 12px rgba(236,72,153,0.35);
+        " %>
+      <% else %>
+        <%= link_to "Sign In", new_user_session_path, style: "
+          background:#fff;
+          border:2px solid #ec4899;
+          color:#9d174d;
+          padding:0.45rem 0.9rem;
+          border-radius:999px;
+          font-weight:700;
+          text-decoration:none;
+          box-shadow:0 4px 12px rgba(236,72,153,0.35);
+        " %>
+
+        <%= link_to "Sign Up", new_user_registration_path, style: "
+          background:linear-gradient(135deg, #ec4899, #f472b6);
+          color:white;
+          padding:0.45rem 0.9rem;
+          border-radius:999px;
+          font-weight:800;
+          text-decoration:none;
+          box-shadow:0 6px 18px rgba(236,72,153,0.45);
+        " %>
+      <% end %>
+    </div>
+
+  </div>
+</div>
+
+      <%= yield %>
+    </div>
   </body>
 </html>
