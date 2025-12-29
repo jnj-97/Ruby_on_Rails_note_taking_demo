@@ -1,24 +1,41 @@
-# README
+# 🍓 Candy Notes – A Sweet Note Taking App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Candy Notes is a modern Ruby on Rails note-taking application with authentication, rich text support, and a playful candy-pink UI theme. It allows users to securely create, edit, and manage notes with a clean and delightful experience.
 
-Things you may want to cover:
+---
 
-* Ruby version
+## ✨ Features
 
-* System dependencies
+- 🔐 **User Authentication**
+  - Sign up, log in, log out (powered by Devise)
+- 📝 **Rich Text Notes**
+  - Create and edit notes using Action Text
+- 📂 **CRUD Notes**
+  - Create, view, update, and delete notes
+- 💖 **Candy-Pink UI**
+  - Fully inline-styled modern theme
+  - Sticky header and playful design
+- 🔒 **User-Scoped Data**
+  - Notes belong to authenticated users only
 
-* Configuration
+---
 
-* Database creation
+## 🛠 Tech Stack
 
-* Database initialization
+- **Ruby** 3.4.7
+- **Rails** 8.1.1
+- **Devise** – Authentication
+- **Action Text** – Rich text editing
+- **SQLite** – Development database
+- **Hotwire / Turbo** – Fast UI updates
 
-* How to run the test suite
+---
 
-* Services (job queues, cache servers, search engines, etc.)
+## 🚀 Getting Started
 
-* Deployment instructions
+### 1️⃣ Clone the Repository
 
-* ...
+```bash
+git clone https://github.com/your-username/candy-notes.git
+cd candy-notes
+```
