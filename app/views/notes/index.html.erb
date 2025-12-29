@@ -1,0 +1,6 @@
+<h2>Notes</h2>
+<%@notes.each do |note|%>
+<p><%=link_to note.title,note_path(note)%></p>
+<p><%=note.content%></p>
+<%end%>
+<%=link_to "Make a note", new_note_path%>
